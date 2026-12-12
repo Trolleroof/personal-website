@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { manuscriptFonts } from "./fonts";
 import { Providers } from "./providers";
@@ -8,14 +7,12 @@ import JsonLd from "@/components/JsonLd";
 import { AUTHOR, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import { graph, personSchema, webSiteSchema } from "@/lib/structured-data";
 
-// CMU Sans Serif (Computer Modern, SIL OFL) — Medium is the default weight.
-const cmuSans = localFont({
-  variable: "--font-cmu-sans",
-  src: [
-    { path: "./fonts/cmu-sans-serif-500-roman.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/cmu-sans-serif-500-italic.woff2", weight: "500", style: "italic" },
-    { path: "./fonts/cmu-sans-serif-700-roman.woff2", weight: "700", style: "normal" },
-  ],
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -28,7 +25,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070911",
+  themeColor: "#131313",
 };
 
 export const metadata: Metadata = {
@@ -95,13 +92,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cmuSans.variable} ${plexMono.variable} ${manuscriptFonts}`}>
+    <html lang="en" className={`${sourceSerif.variable} ${plexMono.variable} ${manuscriptFonts}`}>
       <head>
         <link rel="llms-txt" href={`${SITE_URL}/llms.txt`} type="text/plain" />
         <link rel="author" href={`${SITE_URL}/llms.txt`} />
         <JsonLd json={graph(personSchema(), webSiteSchema())} />
       </head>
-      <body className={cmuSans.className}>
+      <body className={sourceSerif.className}>
         <Providers>{children}</Providers>
       </body>
     </html>

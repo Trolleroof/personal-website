@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import SandGrains from './SandGrains';
+import { AnimatePresence, motion } from 'motion/react';
+import QuoteThread from './QuoteThread';
 import s from './home.module.css';
 
 const QUOTES = [
@@ -57,26 +58,31 @@ export default function HeaderQuotes() {
     );
   }
 
+  const activeQuote = QUOTES[index];
+
   return (
     <div className={s.quoteStage}>
       <div className={s.quoteTrack} aria-live="polite">
-        {QUOTES.map((q, i) => (
-          <figure
-            key={q.id}
-            className={`${s.quotePane} ${i === index ? s.quotePaneActive : ''}`}
-            aria-hidden={i !== index}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.figure
+            key={activeQuote.id}
+            className={s.quotePaneMotion}
+            initial={{ opacity: 0, y: 8, filter: 'blur(3px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -6, filter: 'blur(3px)' }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <blockquote
-              className={q.devanagari ? s.quoteDev : s.quoteText}
-              lang={q.devanagari ? 'sa' : undefined}
+              className={activeQuote.devanagari ? s.quoteDev : s.quoteText}
+              lang={activeQuote.devanagari ? 'sa' : undefined}
             >
-              {q.text}
+              {activeQuote.text}
             </blockquote>
-            <figcaption className={s.gloss}>{q.credit}</figcaption>
-          </figure>
-        ))}
+            <figcaption className={s.gloss}>{activeQuote.credit}</figcaption>
+          </motion.figure>
+        </AnimatePresence>
       </div>
-      <SandGrains cycleKey={cycle} durationMs={ROTATE_MS} onComplete={advanceQuote} />
+      <QuoteThread cycleKey={cycle} durationMs={ROTATE_MS} onComplete={advanceQuote} />
     </div>
   );
 }

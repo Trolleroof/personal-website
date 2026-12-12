@@ -25,7 +25,6 @@ export default function Home() {
     slug: p.slug,
     title: p.title,
     date: p.monthLabel,
-    venue: p.venue,
   }));
   return (
     <>

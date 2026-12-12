@@ -8,197 +8,17 @@ import {
   parseProjectDetailHash,
   projectDetailHash,
   projectSlug,
-  scrollToProjectsSection,
 } from '@/lib/project-slugs';
-import { projectPreview, type ProjectPreview } from '@/lib/project-media';
+import s from '@/app/projects/projects.module.css';
 import ProjectDetailModal from '@/components/ProjectDetailModal';
 
 type ProjectListProps = {
   projects: Project[];
-  layout?: 'list' | 'grid';
   showViewAllLink?: boolean;
 };
 
-function ProjectCardMedia({ preview }: { preview: ProjectPreview }) {
-  return (
-    <div className="project-card-media">
-      {preview.kind === 'video' ? (
-        <video muted playsInline preload="metadata" aria-label={preview.alt}>
-          <source src={`${preview.src}#t=0.001`} type="video/mp4" />
-        </video>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={preview.src} alt={preview.alt} loading="lazy" />
-      )}
-    </div>
-  );
-}
-
-function ProjectLinks({ project }: { project: Project }) {
-  return (
-    <div className="project-links">
-      {project.links.map((l) => (
-        <a
-          className="project-link"
-          href={l.href}
-          target={l.href.startsWith('/') ? undefined : '_blank'}
-          rel={l.href.startsWith('/') ? undefined : 'noopener noreferrer'}
-          key={l.label}
-          onClick={(event) => event.stopPropagation()}
-        >
-          {l.label}
-        </a>
-      ))}
-    </div>
-  );
-}
-
-function ProjectRow({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: (p: Project, opener: HTMLElement | null) => void;
-}) {
-  const d = project.detail;
-  const expandable = Boolean(d);
-  const awardLabel = d?.award;
-  const slug = expandable ? projectSlug(project.name) : undefined;
-  const preview = projectPreview(project);
-  const openFrom = (opener: HTMLElement) => {
-    if (expandable) onOpen(project, opener);
-  };
-
-  const detailsAriaLabel = expandable
-    ? `${project.name}${awardLabel ? ` — ${awardLabel}` : ''}. View project details.`
-    : undefined;
-
-  return (
-    <div
-      id={slug ? `project-${slug}` : undefined}
-      className={`project-item${expandable ? ' project-item--interactive' : ''}`}
-      role={expandable ? 'button' : undefined}
-      tabIndex={expandable ? 0 : undefined}
-      aria-haspopup={expandable ? 'dialog' : undefined}
-      aria-label={detailsAriaLabel}
-      onClick={(event) => openFrom(event.currentTarget)}
-      onKeyDown={(event) => {
-        if (!expandable) return;
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openFrom(event.currentTarget);
-        }
-      }}
-    >
-      <div className="project-item-top">
-        {preview ? <ProjectCardMedia preview={preview} /> : null}
-        <div className="project-item-main project-item-main--static">
-          <div className="project-item-head">
-            <div className="project-name-row">
-              <span className="project-name">{project.name}</span>
-              {expandable ? (
-                <span className="project-chevron" aria-hidden>
-                  ▶
-                </span>
-              ) : null}
-            </div>
-            {expandable ? (
-              <span className="project-row-hint" aria-hidden>
-                Click to learn more
-              </span>
-            ) : null}
-          </div>
-          {awardLabel ? (
-            <p className="project-item-award">
-              <span className="project-item-award-icon" aria-hidden>
-                ♦
-              </span>
-              {awardLabel}
-            </p>
-          ) : null}
-          <div className="project-desc">{project.desc}</div>
-        </div>
-        <ProjectLinks project={project} />
-      </div>
-    </div>
-  );
-}
-
-function ProjectCard({
-  project,
-  onOpen,
-}: {
-  project: Project;
-  onOpen: (p: Project, opener: HTMLElement | null) => void;
-}) {
-  const d = project.detail;
-  const expandable = Boolean(d);
-  const awardLabel = d?.award;
-  const slug = expandable ? projectSlug(project.name) : undefined;
-  const preview = projectPreview(project);
-  const openFrom = (opener: HTMLElement) => {
-    if (expandable) onOpen(project, opener);
-  };
-
-  const detailsAriaLabel = expandable
-    ? `${project.name}${awardLabel ? ` — ${awardLabel}` : ''}. View project details.`
-    : undefined;
-
-  return (
-    <article
-      id={slug ? `project-${slug}` : undefined}
-      className={`project-card${expandable ? ' project-card--interactive' : ''}`}
-      role={expandable ? 'button' : undefined}
-      tabIndex={expandable ? 0 : undefined}
-      aria-haspopup={expandable ? 'dialog' : undefined}
-      aria-label={detailsAriaLabel}
-      onClick={(event) => openFrom(event.currentTarget)}
-      onKeyDown={(event) => {
-        if (!expandable) return;
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openFrom(event.currentTarget);
-        }
-      }}
-    >
-      {preview ? <ProjectCardMedia preview={preview} /> : null}
-
-      <div className="project-card-body">
-        <div className="project-card-head">
-          <div className="project-name-row">
-            <h3 className="project-name">{project.name}</h3>
-            {expandable ? (
-              <span className="project-chevron" aria-hidden>
-                ▶
-              </span>
-            ) : null}
-          </div>
-          {expandable ? (
-            <span className="project-row-hint" aria-hidden>
-              Click to learn more
-            </span>
-          ) : null}
-        </div>
-
-        {awardLabel ? (
-          <p className="project-item-award">
-            <span className="project-item-award-icon" aria-hidden>
-              ♦
-            </span>
-            {awardLabel}
-          </p>
-        ) : null}
-
-        <p className="project-desc">{project.desc}</p>
-        <ProjectLinks project={project} />
-      </div>
-    </article>
-  );
-}
-
 export default function ProjectList({
   projects,
-  layout = 'list',
   showViewAllLink = false,
 }: ProjectListProps) {
   const [modalProject, setModalProject] = useState<Project | null>(null);
@@ -213,7 +33,6 @@ export default function ProjectList({
     if (window.location.hash !== hash) {
       window.history.pushState({ projectModal: projectSlug(project.name) }, '', hash);
     }
-    scrollToProjectsSection();
   }, []);
 
   const closeProject = useCallback(() => {
@@ -229,44 +48,36 @@ export default function ProjectList({
     }
   }, []);
 
-  const syncModalFromHash = useCallback(() => {
-    const slug = parseProjectDetailHash(window.location.hash);
-    if (!slug) {
-      setModalProject(null);
-      return;
-    }
-
-    const project = findProjectBySlug(slug);
-    if (project) {
-      setModalProject(project);
-      scrollToProjectsSection();
-      return;
-    }
-
-    setModalProject(null);
-  }, []);
-
   useEffect(() => {
-    syncModalFromHash();
+    const syncModalFromHash = () => {
+      const slug = parseProjectDetailHash(window.location.hash);
+      setModalProject(slug ? findProjectBySlug(slug) ?? null : null);
+    };
+    const frame = requestAnimationFrame(syncModalFromHash);
     window.addEventListener('hashchange', syncModalFromHash);
     window.addEventListener('popstate', syncModalFromHash);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('hashchange', syncModalFromHash);
       window.removeEventListener('popstate', syncModalFromHash);
     };
-  }, [syncModalFromHash]);
+  }, []);
 
   return (
     <>
-      {layout === 'grid' ? (
-        <div className="project-grid">
-          {projects.map((p) => (
-            <ProjectCard key={p.name} project={p} onOpen={openProject} />
-          ))}
-        </div>
-      ) : (
-        projects.map((p) => <ProjectRow key={p.name} project={p} onOpen={openProject} />)
-      )}
+      {projects.map((project) => (
+        <button
+          type="button"
+          className={s.row}
+          key={project.name}
+          aria-haspopup="dialog"
+          onClick={(event) => openProject(project, event.currentTarget)}
+        >
+          <span>{project.name}</span>
+          <span>{project.summary}</span>
+          <span aria-hidden="true">+</span>
+        </button>
+      ))}
       {showViewAllLink ? (
         <div className="project-view-all">
           <Link href="/projects" className="project-view-all-btn">

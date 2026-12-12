@@ -4,36 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Project, ProjectGalleryImage } from '@/lib/data';
 
-/** 7×11 “pixel unit” slab — upscale with crispEdges for retro medal vibe. */
-function PixelMedalIcon() {
-  return (
-    <svg
-      className="proj-detail-pixel-medal"
-      viewBox="0 0 7 11"
-      width="35"
-      height="55"
-      aria-hidden="true"
-    >
-      {/* ribbon */}
-      <rect x="1" y="0" width="1" height="3" fill="#1b3a5b" />
-      <rect x="5" y="0" width="1" height="3" fill="#1b3a5b" />
-      <rect x="1" y="2" width="1" height="1" fill="#2b5b88" />
-      <rect x="5" y="2" width="1" height="1" fill="#2b5b88" />
-      <rect x="2" y="2" width="3" height="1" fill="#f6d04d" />
-      <rect x="2" y="3" width="3" height="1" fill="#e8b923" />
-      {/* medal disc */}
-      <rect x="2" y="4" width="3" height="1" fill="#b8860b" />
-      <rect x="1" y="5" width="5" height="1" fill="#daa520" />
-      <rect x="0" y="6" width="7" height="3" fill="#daa520" />
-      <rect x="1" y="9" width="5" height="1" fill="#b8860b" />
-      <rect x="2" y="10" width="3" height="1" fill="#8b6914" />
-      {/* shine pixels */}
-      <rect x="1" y="6" width="1" height="1" fill="#fff4b8" opacity="0.85" />
-      <rect x="2" y="7" width="1" height="1" fill="#fff4b8" opacity="0.5" />
-    </svg>
-  );
-}
-
 type MediaCarouselProps = {
   title: string;
   videoEmbedUrl?: string;
@@ -256,21 +226,7 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
 
         <div className="proj-modal-scroll">
           <div className="proj-modal-inner">
-            {detail.award ? (
-              <section className="proj-detail-award" aria-labelledby={`${titleId}-award`}>
-                <div className="proj-detail-award-row">
-                  <span className="proj-detail-medal-cell" aria-hidden="true">
-                    <PixelMedalIcon />
-                  </span>
-                  <div className="proj-detail-award-copy">
-                    <h3 id={`${titleId}-award`} className="proj-detail-award-heading">
-                      Award
-                    </h3>
-                    <p className="proj-detail-award-text">{detail.award}</p>
-                  </div>
-                </div>
-              </section>
-            ) : null}
+            <p id={descriptionId} className="proj-detail-overview">{detail.overview}</p>
 
             <ProjectMediaCarousel
               key={project.name}
@@ -281,8 +237,6 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
             />
 
             <div className="proj-detail-body">
-              <p id={descriptionId} className="proj-detail-overview">{detail.overview}</p>
-
               <section className="proj-detail-section" aria-labelledby={`${titleId}-hi`}>
                 <h3 id={`${titleId}-hi`} className="proj-detail-h">
                   Highlights

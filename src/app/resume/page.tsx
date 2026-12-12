@@ -18,10 +18,19 @@ export default function ResumePage() {
       <Link href="/" className={`${s.cornerLink} ${s.backLink}`}>
         ← Back
       </Link>
-      <a href={PROFILE.resumeUrl} download={resumeFileName} className={`${s.cornerLink} ${s.downloadLink}`}>
-        Download ↓
+      <a
+        href={PROFILE.resumeUrl}
+        download={resumeFileName}
+        className={`${s.cornerLink} ${s.downloadLink}`}
+        aria-label="Download resume"
+        title="Download resume"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
       </a>
-      <span className={s.nameLabel}>{PROFILE.name}</span>
       <ResumeViewer pdfUrl={PROFILE.resumeUrl} />
     </div>
   );

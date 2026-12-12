@@ -9,7 +9,7 @@ export interface ProjectGalleryImage {
 
 /** Rich copy + media shown in the project popup. */
 export interface ProjectDetail {
-  /** Hackathon placement, prize, or recognition - shown in list + at top of popup with medal when set. */
+  /** Hackathon placement, prize, or recognition. */
   award?: string;
   /** One-line lead above the overview. */
   hook?: string;
@@ -27,6 +27,7 @@ export interface ProjectDetail {
 
 export interface Project {
   name: string;
+  summary: string;
   desc: string;
   tags: string[];
   links: { label: string; href: string }[];
@@ -203,6 +204,7 @@ export const PROFILE: ProfileData = {
   projects: [
     {
       name: "MISE benchmark",
+      summary: "Restaurant management benchmark for LLMs",
       featured: true,
       desc: "I wanted to see whether 19 frontier models could actually manage a restaurant shift under pressure. I also built a playable version to collect human traces for post-training, demoed it at True Ventures' Scrappy Sessions, and presented the results to Mercor's Code Data team at Mercor HQ.",
       tags: ["LLM Evals", "Operational Judgment", "APEX Rubric", "Deterministic Replay"],
@@ -251,6 +253,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "DroneOS",
+      summary: "Autonomous drone coordination without GPS",
       featured: true,
       desc: "We built a drone stack that tracks targets, navigates without GPS, and coordinates swarm behavior without radio comms. It won 1st Overall at the Bow Capital × DS3 × SIC hackathon at UC San Diego.",
       tags: ["Swarm RL", "Behavioral Cloning", "MAPPO", "YOLOX", "Norfair", "SLAM", "Visual Odometry", "3D Gaussian Splatting"],
@@ -289,6 +292,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "SODIUM",
+      summary: "Voice companion robot for older adults",
       featured: true,
       desc: "We built a voice-first companion robot for senior care that handles wake-word detection, medication reminders, and crisis alerts, paired with a Svelte 5 and Bun dashboard for caregivers.",
       tags: ["ROS 2", "Bun", "TypeScript", "Python", "Embedded Systems"],
@@ -315,6 +319,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "Apollo Labs",
+      summary: "Automated training and evaluation for RL agents",
       featured: true,
       desc: "An RL training harness for a 2D Roomba cleaning sim. FastAPI pulls notes from past runs in Nia, trains and evaluates PPO agents, renders rollout GIFs, and sends the report over AgentMail and MCP tools.",
       tags: ["FastAPI", "Next.js", "PPO", "AgentMail", "MCP", "Python"],
@@ -356,6 +361,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "NIGEL",
+      summary: "Live indoor mapping for fire dispatchers",
       desc: "We built a dispatcher console for firefighters at the transpose/compiled-5 hackathon. It pulls helmet VSLAM point clouds, body-cam feeds, and live radio transcripts into one floor-plan view so dispatchers can track units inside a building.",
       tags: ["Next.js", "Three.js", "ROS 2", "WebSockets", "C++", "SLAM"],
       links: [{ label: "GitHub", href: "https://github.com/Trolleroof/NIGEL-hackathon" }],
@@ -381,6 +387,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "Crucible Compute",
+      summary: "GPU pricing and deployment across providers",
       desc: "A GPU routing tool where you describe the model you want to run and it checks pricing and speed across local Docker, Kubernetes, RunPod, Lambda, CoreWeave, Vultr, and Vast before asking for approval to deploy.",
       tags: ["Python", "SQLite", "Docker", "llama.cpp", "MCP"],
       links: [
@@ -432,6 +439,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "Battle Angel",
+      summary: "Humanoid search and rescue in simulation",
       desc: "We trained a Unitree G1 humanoid with PPO across eight MuJoCo disaster scenes, added a scene generator that turns text descriptions into new layouts, and wired up a console where Gemini picks triage targets in unseen environments.",
       tags: ["Next.js", "FastAPI", "MuJoCo", "PPO", "Gemini", "Three.js"],
       links: [{ label: "GitHub", href: "https://github.com/aravindkrishna2008/disaster-rescue" }],
@@ -457,6 +465,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "PREVUE",
+      summary: "Checking robot plans with a world model",
       featured: true,
       desc: "I wanted to know if a small world model could catch bad LLM robot plans before they ran. Claude writes a pick-and-place plan, an action-conditioned model imagines the rollout from camera frames, and bad grasps get sent back for repair before MuJoCo executes them.",
       tags: ["V-JEPA", "World Models", "MuJoCo", "PyTorch", "Claude", "Robot Planning"],
@@ -497,6 +506,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "EgoGoal",
+      summary: "Teaching a humanoid to take penalty kicks",
       featured: true,
       desc: "I tried getting a Unitree G1 humanoid to score a penalty kick in MuJoCo. Pure motion retargeting only dribbled the ball 3.7 m once I turned on real turf friction, so I added a differentiable warm start and CEM search to get it hitting both corners.",
       tags: ["MuJoCo", "PyTorch", "Motion Retargeting", "CEM", "Unitree G1", "Humanoids"],
@@ -534,6 +544,7 @@ export const PROFILE: ProfileData = {
     },
     {
       name: "ACT-YOLO",
+      summary: "Object detection for imitation learning",
       desc: "A mini experiment testing whether feeding YOLOv8 object bounding boxes into an ACT imitation policy helps it recover when camera frames get corrupted.",
       tags: ["Robotics", "Imitation Learning", "Computer Vision"],
       links: [

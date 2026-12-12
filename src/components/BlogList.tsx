@@ -16,7 +16,7 @@ const BlogList = () => {
           <span>
             {post.venue && <span className={s.venue}>{post.venue}</span>}
             <span className={s.postTitle}>{post.title}</span>
-            <span className={s.excerpt}>{post.preview}</span>
+            <span className={s.excerpt}>{post.excerpt || post.preview}</span>
           </span>
           <span className={s.dates}>{post.monthLabel}</span>
         </Link>

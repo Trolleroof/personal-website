@@ -25,7 +25,7 @@ export default function ProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <div className={s.page} data-theme="nocturne">
+    <div data-theme="nocturne">
       <JsonLd
         json={graph(
           projectsPageSchema(projects),
@@ -43,11 +43,8 @@ export default function ProjectsPage() {
             <Link href="/resume">resume</Link>
           </div>
         </nav>
-        <header className={s.header}>
-          <h1 className={s.label}>Projects</h1>
-          <p className={s.sub}>click a project for the demo and notes</p>
-        </header>
-        <ProjectList projects={projects} layout="grid" />
+        <h1 className={s.label}>Projects</h1>
+        <ProjectList projects={projects} />
       </main>
     </div>
   );

@@ -1,7 +1,7 @@
 ---
 title: Building a world model verifier for robotic task verification
 date: 2026-08-17
-thumbnail: /blog/prevue-world-model-verifier/prevue_demo.gif
+thumbnail: /blog/prevue-world-model-verifier/prevue-preview.jpg
 excerpt: >-
   PREVUE lets Claude propose a robot skill, imagines the result in a learned visual
   world model, and repairs the plan before the arm moves to ensure that the plan succeeds in the cell. 

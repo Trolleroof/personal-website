@@ -2,6 +2,7 @@
 title: Can frontier models keep a soldier out of heat stroke?
 date: 2026-11-01
 venue: truss
+thumbnail: /blog/soldierphysio-bench/thumbnail.webp
 excerpt: >-
   SoldierPhysio puts 15 frontier models in a medic's shoes: keep a soldier training,
   or pull them out, using the Army heat chart and an estimate of core temperature.

@@ -21,7 +21,7 @@
 
 .cornerLink {
   position: fixed;
-  font-family: var(--font-garamond), Georgia, serif;
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
   font-size: 1.05rem;
   font-variant: small-caps;
   letter-spacing: 0.08em;
@@ -47,19 +47,10 @@
 .downloadLink {
   top: max(1.2rem, env(safe-area-inset-top, 0px));
   right: max(1.4rem, env(safe-area-inset-right, 0px));
-}
-
-.nameLabel {
-  position: fixed;
-  bottom: max(1.2rem, env(safe-area-inset-bottom, 0px));
-  left: max(1.4rem, env(safe-area-inset-left, 0px));
-  font-family: var(--font-garamond), Georgia, serif;
-  font-size: 1.05rem;
-  font-variant: small-caps;
-  letter-spacing: 0.08em;
-  color: rgba(168, 178, 207, 0.75);
-  pointer-events: none;
-  z-index: 10001;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
 }
 
 .panel {

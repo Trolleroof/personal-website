@@ -46,11 +46,16 @@ const ResumeModal = () => {
         href={PROFILE.resumeUrl}
         download={resumeFileName}
         className={`${m.cornerLink} ${m.downloadLink}`}
+        aria-label="Download resume"
+        title="Download resume"
         onClick={(e) => e.stopPropagation()}
       >
-        Download ↓
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
       </a>
-      <span className={m.nameLabel}>{PROFILE.name}</span>
       <div className={m.panel} onClick={(e) => e.stopPropagation()}>
         <ResumeViewer pdfUrl={PROFILE.resumeUrl} compact />
       </div>
